@@ -6,6 +6,7 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const core=html.match(/<script id="core">([\s\S]*?)<\/script>/)[1];
 const context=vm.createContext({});
 vm.runInContext(core,context);
+vm.runInContext(html.match(/<script id="seller-core">([\s\S]*?)<\/script>/)[1],context);
 const B=context.ListingBench;
 const plain=x=>JSON.parse(JSON.stringify(x));
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} differs from ${b}`);
@@ -21,3 +22,20 @@ test('bulk discount and fees estimate',()=>{const r=B.estimate({...B.defaults,qt
 test('invalid inputs rejected',()=>{for(const partial of [{qty:0},{qty:1.5},{price:-1},{discount:101},{percentFee:101},{cost:''},{other:Infinity}])assert.throws(()=>B.estimate({...B.defaults,...partial}));});
 test('zero revenue produces null margin',()=>assert.equal(B.estimate({...B.defaults,price:0,shippingCharged:0}).margin,null));
 test('export uses comma-separated tags',()=>assert.equal(B.exportText(' Demo ','a\nb'),'Title:\nDemo\n\nTags:\na, b\n'));
+
+// Wholesale pricing and shipping: target margin is on total buyer revenue.
+test('shipping uses first and additional prices',()=>{near(B.shipping(6,2,25),54);near(B.shipping(6,2,1),6);});
+test('wholesale quote reconciles revenue and expenses',()=>{const q=B.wholesale(B.quoteDefaults);near(q.revenue,339);near(q.sellerShipping,54);near(q.fee,39.1);near(q.profit,83.4);near(q.floor,10.51);assert.equal(q.meetsTarget,true);near(q.maxDiscount,12.41);});
+test('wholesale floor meets margin, cent below does not',()=>{const v={...B.quoteDefaults,discount:0};const q=B.wholesale(v);const at=B.wholesale({...v,retail:q.floor}),below=B.wholesale({...v,retail:q.floor-.01});assert.ok(at.margin>=v.target);assert.ok(below.margin<v.target);});
+test('wholesale zero retail and infeasible rates',()=>{assert.equal(B.wholesale({...B.quoteDefaults,rate:80,target:20}).floor,null);assert.equal(B.wholesale({...B.quoteDefaults,retail:0}).maxDiscount,null);});
+test('invalid wholesale inputs rejected',()=>{for(const p of [{qty:0},{qty:2.1},{cost:""},{discount:101},{target:-1},{rate:Infinity}])assert.throws(()=>B.wholesale({...B.quoteDefaults,...p}));});
+test('catalog unknown is not treated as free',()=>{assert.equal(B.landed({unit:"",first:0,extra:0},25),null);assert.equal(B.landed({unit:5,first:6,extra:""},25),null);near(B.landed({unit:5,first:6,extra:""},1).total,11);});
+test('supplier comparison includes landed shipping costs',()=>{const r=B.compare({a:{unit:5,first:6,extra:2},b:{unit:5.6,first:2,extra:.8}},25);near(r.a.total,179);near(r.b.total,161.2);assert.equal(r.winner,"b");near(r.savings,17.8);});
+test('supplier comparison does not invent missing competitor',()=>{const r=B.compare({a:{unit:5,first:0,extra:0},b:{unit:"",first:"",extra:""}},25);assert.equal(r.winner,null);assert.equal(r.b,null);});
+test('Türkiye fee estimate uses user-entered exchange rate',()=>{const v={...B.feeDefaults,fx:40,items:100,shipping:10,buyerTax:5,listingCount:2};const r=B.feeEstimate(v);near(r.transaction,7.15);near(r.processing,7.825);near(r.regulatory,1.837);near(r.listing,.4);near(r.total,17.212);near(r.quoteRate,14.67);near(r.quoteOrderFee,.35);near(r.quoteExtra,.325);});
+test('TRY fee estimate converts USD listings',()=>{const r=B.feeEstimate({...B.feeDefaults,currency:"TRY",fx:40,items:1000,shipping:100,buyerTax:0,listingCount:3});near(r.listing,24);near(r.processing,85.5);near(r.revenue,1100);});
+test('fee estimate includes optional conversion, ads and VAT',()=>{const r=B.feeEstimate({...B.feeDefaults,fx:40,items:100,shipping:0,buyerTax:0,listingCount:1,conversion:2.5,ads:15,vat:20});near(r.total,(6.5+6.85+1.67+2.5+.2+15)*1.2);near(r.quoteRate,(6.5+6.5+1.67+2.5+15)*1.2);});
+test('missing or invalid currency conversion input rejected',()=>{assert.throws(()=>B.feeEstimate(B.feeDefaults));assert.throws(()=>B.feeEstimate({...B.feeDefaults,fx:0}));assert.throws(()=>B.feeEstimate({...B.feeDefaults,fx:40,regulatory:-1}));});
+test('2027 shopper calendar has correct movable events',()=>{const m=Object.fromEntries(B.seasonal(2027,70,10).map(x=>[x.name,x]));assert.equal(m.Easter.date,"2027-03-28");assert.equal(m["Mother's Day"].date,"2027-05-09");assert.equal(m["Father's Day"].date,"2027-06-20");assert.equal(m.Thanksgiving.date,"2027-11-25");assert.equal(m["Black Friday"].date,"2027-11-26");assert.equal(m["Cyber Monday"].date,"2027-11-29");assert.equal(m["Black Friday"].cutoff,null);assert.equal(m.Christmas.publish,"2027-10-16");assert.equal(m.Christmas.cutoff,"2027-12-15");});
+test('leap year Easter, prior-year publishing and custom event',()=>{const r=B.seasonal(2024,70,10,[{name:"School event",date:"2024-02-29"},{name:"Invalid",date:"2024-02-31"},{name:"Wrong year",date:"2025-02-28"}]);assert.equal(r.find(x=>x.name==="Easter").date,"2024-03-31");assert.equal(r.find(x=>x.name==="New Year's Day").publish,"2023-10-23");assert.equal(r.find(x=>x.name==="School event").date,"2024-02-29");assert.equal(r.some(x=>x.name==="Invalid"),false);assert.equal(r.some(x=>x.name==="Wrong year"),false);});
+test('calendar CSV escapes quotes and formula-like custom names',()=>{const s=B.calendarCSV([{name:'=SUM(1,2)',date:"2027-01-02",publish:"2026-12-31",cutoff:"",angle:'A "quote"'}]);assert.ok(s.includes('"'+"'"+'=SUM(1,2)"'));assert.ok(s.includes('"A ""quote"""'));});

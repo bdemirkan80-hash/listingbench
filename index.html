@@ -10,15 +10,20 @@
     *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5} input,textarea,button{font:inherit} a{color:var(--accent)} button{cursor:pointer} button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #79bda5;outline-offset:3px}
     header{border-bottom:1px solid var(--line);background:#fff} .head{max-width:1110px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.5px;font-size:22px}.mark{display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:10px;width:37px;height:37px;font-size:19px}.privacy{font-size:12px;color:var(--muted)} main{max-width:1110px;margin:auto;padding:34px 24px 48px}.intro h1{font-size:clamp(30px,5vw,43px);line-height:1.12;margin:0 0 9px;letter-spacing:-1.6px}.intro p{margin:0;color:var(--muted);max-width:700px}.tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid var(--line);margin:28px 0 22px}.tab{border:0;background:none;padding:12px 14px;font-weight:650;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}.tab[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}[hidden]{display:none!important}
     .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 3px 14px #1a2b2706}.card h2{font-size:19px;line-height:1.3;margin:0 0 17px;letter-spacing:-.35px}.card h3{font-size:14px;margin:20px 0 8px}.field{margin-bottom:18px}.field:last-child{margin-bottom:0}.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}label{font-weight:630}small,.hint{color:var(--muted);font-size:12px}.hint{margin:5px 0 0}textarea,input[type=number],input[type=text]{width:100%;border:1px solid #bfcac3;border-radius:8px;background:#fcfdfa;color:var(--ink);padding:11px 12px}textarea{resize:vertical;min-height:96px}#tags{min-height:135px}textarea[aria-invalid="true"],input[aria-invalid="true"]{border-color:var(--bad)}.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button.action{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:13px}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.action:hover{filter:brightness(.96)}.rules{margin:0;padding:0;list-style:none}.rule{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-bottom:1px solid #ebefeb}.rule:last-child{border-bottom:0}.dot{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800}.rule.bad .dot{color:var(--bad);background:var(--badbg)}.rule.warn .dot{color:var(--warn);background:var(--warnbg)}.rule strong{font-size:13px;display:block}.rule small{display:block}.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:36px}.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;padding:5px 9px;border-radius:7px;background:#eef3ed;font-size:12px;color:#335549}.chip.issue{background:var(--badbg);color:var(--bad)}.chip b{font-size:11px;font-weight:500;opacity:.8;white-space:nowrap}.summary{border-radius:11px;background:var(--soft);padding:15px 16px;margin-bottom:12px}.summary.bad{background:var(--badbg)}.summary.warn{background:var(--warnbg)}.summary strong{display:block;font-size:17px;margin-bottom:3px}.summary span{font-size:12px;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields .field{margin:0}.fields label{display:block;font-size:13px;margin-bottom:5px}.sectionline{border:0;border-top:1px solid var(--line);margin:22px 0}.profit{font-variant-numeric:tabular-nums;font-size:clamp(32px,5vw,44px);line-height:1.2;font-weight:750;letter-spacing:-1.5px;margin:2px 0;color:var(--accent)}.profit.negative{color:var(--bad)}.metric{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #edf0ed;font-size:13px;font-variant-numeric:tabular-nums}.metric strong{white-space:nowrap}.note{margin-top:15px;border-left:3px solid #84b7a1;padding-left:10px;font-size:12px;color:var(--muted)}.status{margin:10px 0 0;min-height:1.5em;font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;font-size:12px;color:var(--muted)}footer p{margin:0} @media(max-width:760px){.layout{grid-template-columns:1fr}.head{padding:14px 17px}main{padding:25px 16px 35px}.card{padding:18px}.tab{padding:10px}.privacy{font-size:11px}}@media(max-width:375px){.fields{grid-template-columns:1fr}} 
+    .extra-fields{margin-top:16px}.extra-buttons{margin-top:18px}.wide-card{margin-top:20px}.summary{margin-top:10px}.table-scroll{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:10px}.data-table{border-collapse:collapse;width:100%;font-size:13px}.data-table th,.data-table td{text-align:left;border-bottom:1px solid #e7ece7;padding:12px 10px;vertical-align:top;white-space:nowrap}.data-table tr:last-child td{border-bottom:none}.data-table th{background:#f0f4ef;font-size:12px;color:#456156;white-space:normal}.data-table td:last-child{white-space:normal}.data-table .good{color:var(--accent);font-weight:650}.data-table .bad-value{color:var(--bad)}.catalog-table{min-width:950px}.catalog-table input[type=text]{min-width:125px;max-width:155px}.catalog-table input[type=number]{min-width:75px;width:80px;padding:7px}.catalog-table .supplier-fields{display:flex;gap:5px}.catalog-table .tiny-label{display:block;font-size:10px;font-weight:550;color:var(--muted);margin-bottom:4px}.catalog-table .model-field{display:flex;gap:5px;align-items:center}.catalog-table .comparison{min-width:160px;white-space:normal}.catalog-table .model-remove{font-size:11px;padding:5px}.catalog-table button{margin-bottom:4px}select,input[type=date]{width:100%;font:inherit;border:1px solid #bfcac3;border-radius:8px;background:#fcfdfa;color:var(--ink);padding:11px 12px}.calendar-fields{grid-template-columns:repeat(3,1fr)}.calendar-fields input{min-width:0}.calendar-custom{font-weight:650}.quote-label{font-size:12px}.quote-value{font-weight:650}.data-table button.action{white-space:nowrap} @media(max-width:760px){.calendar-fields{grid-template-columns:1fr 1fr}.data-table td,.data-table th{padding:10px 8px}.tabs{margin:20px 0}.catalog-table{min-width:900px}} @media(max-width:375px){.calendar-fields{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
 <header><div class="head"><div class="brand"><span class="mark" aria-hidden="true">✓</span> ListingBench</div><span class="privacy">Local only · No account required</span></div></header>
 <main>
-  <div class="intro"><h1>Get your listing ready to sell.</h1><p>Check titles and tags, then estimate your order profit before you publish.</p></div>
+  <div class="intro"><h1>Run your listings with confidence.</h1><p>Check listings, plan profitable orders, compare suppliers and prepare for seasonal demand.</p></div>
   <nav class="tabs" role="tablist" aria-label="Seller tools">
     <button class="tab" id="listingTab" role="tab" aria-selected="true" aria-controls="listingPanel">Listing checker</button>
     <button class="tab" id="profitTab" role="tab" aria-selected="false" aria-controls="profitPanel" tabindex="-1">Profit estimator</button>
+    <button class="tab" id="quoteTab" role="tab" aria-selected="false" aria-controls="quotePanel" tabindex="-1">Wholesale quote</button>
+    <button class="tab" id="catalogTab" role="tab" aria-selected="false" aria-controls="catalogPanel" tabindex="-1">Product catalog</button>
+    <button class="tab" id="feesTab" role="tab" aria-selected="false" aria-controls="feesPanel" tabindex="-1">Etsy fees</button>
+    <button class="tab" id="calendarTab" role="tab" aria-selected="false" aria-controls="calendarPanel" tabindex="-1">Season planner</button>
   </nav>
   <section id="listingPanel" role="tabpanel" aria-labelledby="listingTab">
     <div class="layout">
@@ -71,6 +76,89 @@
       </aside>
     </div>
   </section>
+  <section id="quotePanel" role="tabpanel" aria-labelledby="quoteTab" hidden>
+    <div class="layout">
+      <section class="card">
+        <h2>Wholesale quote</h2><p class="hint">Calculate a profitable quote for a single bulk order. Use the same currency in every cost and price.</p>
+        <div class="field extra-fields"><label for="quoteCurrency">Currency label</label><input id="quoteCurrency" type="text" value="USD" maxlength="8"></div>
+        <div class="fields extra-fields" id="quoteFields"></div>
+        <hr class="sectionline"><h2>Target & fees</h2>
+        <div class="fields" id="quoteFeeFields"></div>
+        <p class="hint">The target margin is profit divided by the amount your buyer pays, including shipping. Percentage fees use that same revenue base.</p>
+        <div class="buttons extra-buttons"><button id="quoteExport" class="action primary">Export quote</button><button id="quoteReset" class="action">Reset example</button></div>
+        <p class="status" id="quoteStatus" role="status"></p>
+      </section>
+      <aside class="card">
+        <h2>Price floor for your target</h2>
+        <div class="profit" id="quoteFloor" aria-live="polite">—</div><p class="hint">Minimum unit price after discount, rounded up to a cent.</p>
+        <div class="summary" id="quoteSummary"><strong id="quoteDiscount">—</strong><span id="quoteSummaryText"></span></div>
+        <div class="sectionline"></div><h2>Your current quote</h2>
+        <div id="quoteMetrics"></div>
+        <p class="note">Price floor is a model estimate, not a guaranteed payout. Set real shipping and fees before sharing a quote with a buyer.</p>
+      </aside>
+    </div>
+    <section class="card wide-card">
+      <h2>Quantity scenarios</h2>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th scope="col">Quantity</th><th scope="col">Buyer total</th><th scope="col">Estimated profit</th><th scope="col">Margin</th><th scope="col">Target unit price</th></tr></thead><tbody id="quoteScenarios"></tbody></table></div>
+    </section>
+  </section>
+  <section id="catalogPanel" role="tabpanel" aria-labelledby="catalogTab" hidden>
+    <section class="card">
+      <h2>Product catalog & supplier comparison</h2>
+      <p class="hint">Enter your own supplier prices. Blank cells mean unknown, not free. Data stays in your browser; the project does not collect or publish your costs.</p>
+      <div class="fields extra-fields">
+        <div class="field"><label for="supplierA">Supplier A name</label><input id="supplierA" type="text" value="Rush Order" maxlength="60"></div>
+        <div class="field"><label for="supplierB">Supplier B name</label><input id="supplierB" type="text" value="Podrixa" maxlength="60"></div>
+        <div class="field"><label for="catalogQty">Order quantity</label><input id="catalogQty" type="number" min="1" max="100000" step="1" value="25"></div>
+        <div class="field"><label for="catalogCurrency">Currency label</label><input id="catalogCurrency" type="text" value="USD" maxlength="8"></div>
+      </div>
+      <div class="table-scroll extra-fields"><table class="data-table catalog-table">
+        <thead><tr><th scope="col">Product model</th><th scope="col">Retail / item</th><th scope="col" id="catalogHeadA">Supplier A<br>unit / first ship / extra ship</th><th scope="col" id="catalogHeadB">Supplier B<br>unit / first ship / extra ship</th><th scope="col">Landed cost comparison</th><th scope="col">Use in quote</th></tr></thead>
+        <tbody id="catalogRows"></tbody>
+      </table></div>
+      <p class="hint">Shipping model: first item's shipping plus additional-item shipping × (quantity − 1). Use an equivalent per-order quote in the first shipping field and enter 0 for additional shipping when appropriate.</p>
+      <div class="buttons extra-buttons"><button id="catalogAdd" class="action">Add product</button><button id="catalogExport" class="action primary">Export catalog (JSON)</button><button id="catalogImport" class="action">Import catalog</button><input type="file" id="catalogFile" accept="application/json,.json" hidden></div>
+      <p class="status" id="catalogStatus" role="status"></p>
+    </section>
+  </section>
+  <section id="feesPanel" role="tabpanel" aria-labelledby="feesTab" hidden>
+    <div class="layout">
+      <section class="card">
+        <h2>Etsy fee breakdown</h2><p class="hint">Initial rates are Türkiye's published fee schedule checked December 23, 2026. Edit any rate to match your Payment account.</p>
+        <div class="fields extra-fields">
+          <div class="field"><label for="feeCurrency">Calculation currency</label><select id="feeCurrency"><option value="USD">USD</option><option value="TRY">TRY</option></select></div>
+          <div class="field"><label for="feeFx">TRY per 1 USD (your rate)</label><input id="feeFx" type="number" min="0.0001" step="any" placeholder="Enter exchange rate"></div>
+        </div>
+        <div class="fields extra-fields" id="feeOrderFields"></div>
+        <hr class="sectionline"><h2>Fee assumptions</h2><div class="fields" id="feeRateFields"></div>
+        <p class="hint">Switch optional FX conversion on only when shop and payment-account currencies differ. The optional VAT input assumes the entered rate applies to all modeled seller fees; enter 0 if it does not apply.</p>
+        <div class="buttons extra-buttons"><button id="feeToQuote" class="action primary">Use fee rates in wholesale quote</button><button id="feeReset" class="action">Reset Türkiye rates</button></div>
+        <p class="status" id="feeStatus" role="status"></p>
+      </section>
+      <aside class="card">
+        <h2>Estimated selling fees</h2><div class="profit" id="feeTotal" aria-live="polite">—</div>
+        <p class="hint" id="feeEffective"></p><div class="sectionline"></div><div id="feeMetrics"></div>
+        <p class="note">This is not your official payout. Tax on the order is included only in the payment-processing base and not in seller revenue. Offsite ads are modeled as an optional custom rate and are not automatically capped. Listing-charge count is editable; deposit fees and other adjustments are excluded.</p>
+        <small>Sources: <a href="https://help.etsy.com/hc/en-us/articles/115014483627-What-are-the-Fees-and-Taxes-for-Selling-on-Etsy" target="_blank" rel="noopener noreferrer">Fees & taxes</a> · <a href="https://help.etsy.com/hc/en-us/articles/115015628847-What-are-Payment-Processing-Fees-for-Selling-on-Etsy" target="_blank" rel="noopener noreferrer">Processing rates</a> · <a href="https://help.etsy.com/hc/en-us/articles/1500011073202-What-is-a-Regulatory-Operating-Fee" target="_blank" rel="noopener noreferrer">Regulatory fee</a></small>
+      </aside>
+    </div>
+  </section>
+  <section id="calendarPanel" role="tabpanel" aria-labelledby="calendarTab" hidden>
+    <section class="card">
+      <h2>U.S. seasonal listing planner</h2><p class="hint">Choose a year and your planning lead times. The dates are suggestions, not Etsy ranking guarantees or delivery commitments.</p>
+      <div class="fields calendar-fields extra-fields" id="calendarFields"></div>
+      <div class="table-scroll extra-fields"><table class="data-table"><thead><tr><th scope="col">Event</th><th scope="col">Event date</th><th scope="col">Publish by</th><th scope="col">Last order target</th><th scope="col">Product angle</th></tr></thead><tbody id="calendarRows"></tbody></table></div>
+      <hr class="sectionline"><h2>Add your own school, trip or event date</h2>
+      <div class="fields">
+        <div class="field"><label for="customEventName">Event name</label><input id="customEventName" type="text" placeholder="e.g. 100th Day of School" maxlength="100"></div>
+        <div class="field"><label for="customEventDate">Event date</label><input id="customEventDate" type="date"></div>
+      </div>
+      <div class="buttons extra-buttons"><button id="customEventAdd" class="action">Add event</button><button id="calendarExport" class="action primary">Export calendar (CSV)</button><button id="customEventClear" class="action">Clear custom events</button></div>
+      <p class="status" id="calendarStatus" role="status"></p>
+      <p class="note">Graduation and back-to-school dates are example planning anchors; dates vary by school and location. For promotional events such as Black Friday, there is no delivery cutoff. Calendar-day lead times are editable; check your actual production and carrier schedules.</p>
+      <small>U.S. federal dates: <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noopener noreferrer">OPM calendar</a> (actual holiday dates rather than federal observance days).</small>
+    </section>
+  </section>
   <footer><p>ListingBench is an independent open-source tool. Not affiliated with Etsy.</p><button id="clearAll" class="action">Clear saved inputs</button></footer>
 </main>
 <script id="core">
@@ -98,6 +186,88 @@
   }
   function exportText(title,tags){return "Title:\n"+String(title).trim()+"\n\nTags:\n"+parseTags(tags).join(", ")+"\n";}
   root.ListingBench={length,parseTags,uniqueTags,analyze,estimate,defaults,exportText};
+})(globalThis);
+</script>
+<script id="seller-core">
+(function(root){
+  "use strict";
+  const B=root.ListingBench;
+  const number=(v,label,min=0,max=Infinity,integer=false)=>{
+    if(v===null||v===undefined||(typeof v==="string"&&!v.trim())||!Number.isFinite(Number(v)))throw Error("Enter "+label+".");
+    const n=Number(v);if(n<min||n>max||(integer&&!Number.isInteger(n)))throw Error("Check "+label+".");return n;
+  };
+  const quoteDefaults={qty:25,retail:12,cost:6.50,discount:5,buyerFirst:6,buyerExtra:2,sellerFirst:6,sellerExtra:2,rate:10,orderFee:.20,itemFee:.20,other:0,target:20,extraBase:0};
+  const ceilCent=n=>Math.ceil((n-1e-10)*100)/100;
+  function shipping(first,extra,qty){return number(first,"first shipping")+number(extra,"additional shipping")*(number(qty,"quantity",1,100000,true)-1);}
+  function wholesale(i){
+    const v={};for(const k in quoteDefaults)v[k]=number(i[k],k, k==="qty"?1:0,k==="qty"?100000:["discount","rate","target"].includes(k)?100:Infinity,k==="qty");
+    const buyerShipping=shipping(v.buyerFirst,v.buyerExtra,v.qty),sellerShipping=shipping(v.sellerFirst,v.sellerExtra,v.qty);
+    const itemAmount=v.qty*v.retail*(1-v.discount/100),revenue=itemAmount+buyerShipping,fee=revenue*v.rate/100+v.orderFee+v.qty*v.itemFee+v.extraBase;
+    const base=v.qty*v.cost+sellerShipping+v.orderFee+v.qty*v.itemFee+v.other+v.extraBase,profit=revenue*(1-v.rate/100)-base;
+    if(![buyerShipping,sellerShipping,itemAmount,revenue,fee,base,profit].every(Number.isFinite))throw Error("Values are too large.");
+    const factor=1-(v.rate+v.target)/100;
+    const exactFloor=factor>0?Math.max(0,(base/factor-buyerShipping)/v.qty):null;
+    const floor=exactFloor===null?null:ceilCent(exactFloor),targetUnit=v.retail*(1-v.discount/100);
+    const maxDiscount=floor===null||v.retail===0?null:Math.floor((1-floor/v.retail)*10000+1e-8)/100;
+    return {buyerShipping,sellerShipping,itemAmount,revenue,fee,base,profit,margin:revenue>0?profit/revenue*100:null,perItem:profit/v.qty,unitPrice:targetUnit,floor,maxDiscount,meetsTarget:floor!==null&&targetUnit+1e-9>=floor&&revenue>0};
+  }
+  const catalogNames=["Canvas tote","Jute tote","Drawstring bag","Promotional tote","Tricolor tote","Zippered tote","Rope handle tote"];
+  const blankRow=name=>({name,retail:"",a:{unit:"",first:"",extra:""},b:{unit:"",first:"",extra:""}});
+  function landed(s,qty){
+    if(!s||s.unit===""||s.first===""||(qty>1&&s.extra===""))return null;
+    try{const unit=number(s.unit,"unit cost"),first=number(s.first,"first shipping"),extra=qty===1&&s.extra===""?0:number(s.extra,"extra shipping");const q=number(qty,"quantity",1,100000,true);return {production:unit*q,shipping:shipping(first,extra,q),total:unit*q+shipping(first,extra,q),perItem:(unit*q+shipping(first,extra,q))/q};}catch{return null;}
+  }
+  function compare(row,qty){
+    const a=landed(row.a,qty),b=landed(row.b,qty);
+    return {a,b,winner:a&&b?(Math.abs(a.total-b.total)<.005?"tie":a.total<b.total?"a":"b"):null,savings:a&&b?Math.abs(a.total-b.total):null};
+  }
+  const feeDefaults={currency:"USD",fx:"",items:120,shipping:10,buyerTax:0,listingCount:10,transaction:6.5,processing:6.5,processingFlatTRY:14,regulatory:1.67,conversion:0,listingUSD:.2,ads:0,vat:0};
+  function feeEstimate(i){
+    if(!["USD","TRY"].includes(i.currency))throw Error("Choose USD or TRY.");
+    const v={currency:i.currency};
+    for(const k in feeDefaults){if(k==="currency")continue;v[k]=number(i[k],k==="fx"?"TRY per USD":k,k==="fx"?0.0001:0,["transaction","processing","regulatory","conversion","ads","vat"].includes(k)?100:k==="listingCount"?100000:Infinity,k==="listingCount");}
+    const revenue=v.items+v.shipping,usdFactor=v.currency==="TRY"?v.fx:1,tryFactor=v.currency==="USD"?1/v.fx:1;
+    const transaction=revenue*v.transaction/100,processing=(revenue+v.buyerTax)*v.processing/100+v.processingFlatTRY*tryFactor,regulatory=revenue*v.regulatory/100,conversion=revenue*v.conversion/100,listing=v.listingCount*v.listingUSD*usdFactor,ads=revenue*v.ads/100;
+    const subtotal=transaction+processing+regulatory+conversion+listing+ads,vat=subtotal*v.vat/100,total=subtotal+vat;
+    if(![revenue,transaction,processing,regulatory,conversion,listing,ads,vat,total].every(Number.isFinite))throw Error("Values are too large.");
+    const factor=1+v.vat/100;
+    return {currency:v.currency,revenue,transaction,processing,regulatory,conversion,listing,ads,vat,total,net:revenue-total,effective:revenue>0?total/revenue*100:null,quoteRate:(v.transaction+v.processing+v.regulatory+v.conversion+v.ads)*factor,quoteOrderFee:v.processingFlatTRY*tryFactor*factor,quoteItemFee:v.listingUSD*usdFactor*factor,quoteExtra:v.buyerTax*v.processing/100*factor};
+  }
+  const day=864e5,iso=d=>d.toISOString().slice(0,10),dt=(y,m,d)=>new Date(Date.UTC(y,m-1,d));
+  const add=(d,n)=>new Date(d.getTime()+n*day);
+  function nthWeekday(y,m,weekday,n){const first=dt(y,m,1);return add(first,(weekday-first.getUTCDay()+7)%7+7*(n-1));}
+  function lastWeekday(y,m,weekday){const end=dt(y,m+1,0);return add(end,-((end.getUTCDay()-weekday+7)%7));}
+  function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);return dt(y,Math.floor((h+l-7*m+114)/31),(h+l-7*m+114)%31+1);}
+  function seasonal(year,lead,cutoff,custom=[]){
+    const y=number(year,"year",2000,2100,true),l=number(lead,"listing lead days",0,365,true),c=number(cutoff,"last order lead days",0,365,true);
+    const thanks=nthWeekday(y,11,4,4),teacher=nthWeekday(y,5,1,1);
+    const dates=[
+      ["New Year's Day",dt(y,1,1),"New year, travel and organization"],
+      ["Valentine's Day",dt(y,2,14),"Couples and friendship gifts"],
+      ["St. Patrick's Day",dt(y,3,17),"Green themed gifts"],
+      ["Easter",easter(y),"Children's personalized bags"],
+      ["Teacher Appreciation Week (planning start)",teacher,"Teacher gifts"],
+      ["Mother's Day",nthWeekday(y,5,0,2),"Mama and family gifts"],
+      ["Graduation season (example date)",dt(y,5,15),"Class and graduation gifts"],
+      ["Memorial Day",lastWeekday(y,5,1),"Travel and summer planning"],
+      ["Father's Day",nthWeekday(y,6,0,3),"Dad and hobby gifts"],
+      ["Juneteenth",dt(y,6,19),"Celebration and community events"],
+      ["Independence Day",dt(y,7,4),"Summer and family travel"],
+      ["Back to school (example date)",dt(y,8,15),"School and teacher bags"],
+      ["Labor Day",nthWeekday(y,9,1,1),"End-of-summer travel"],
+      ["Halloween",dt(y,10,31),"Personalized trick-or-treat bags"],
+      ["Thanksgiving",thanks,"Family gathering and host gifts"],
+      ["Black Friday",add(thanks,1),"Promotional campaigns",true],
+      ["Cyber Monday",add(thanks,4),"Online sales campaigns",true],
+      ["Christmas",dt(y,12,25),"Personalized gift bags"],
+      ["New Year's Eve",dt(y,12,31),"Celebration and new-year gifts"]
+    ];
+    for(const event of custom){if(!event||typeof event.name!=="string"||!event.name.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(event.date))continue;const d=new Date(event.date+"T00:00:00Z");if(!Number.isFinite(d.getTime())||iso(d)!==event.date||d.getUTCFullYear()!==y)continue;dates.push([event.name.trim().slice(0,100),d,"Custom event",false]);}
+    return dates.sort((a,b)=>a[1]-b[1]).map(([name,d,angle,promo])=>({name,date:iso(d),publish:iso(add(d,-l)),cutoff:promo?null:iso(add(d,-c)),angle,promo:!!promo}));
+  }
+  function csvCell(v){let s=String(v??"");if(/^[=+\-@\t\r\n]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+  function calendarCSV(rows){return [["Event","Event date","Publish by","Last order target","Product angle"],...rows.map(r=>[r.name,r.date,r.publish,r.cutoff,r.angle])].map(r=>r.map(csvCell).join(",")).join("\r\n")+"\r\n";}
+  Object.assign(B,{number,quoteDefaults,wholesale,shipping,catalogNames,blankRow,landed,compare,feeDefaults,feeEstimate,seasonal,calendarCSV});
 })(globalThis);
 </script>
 <script>
@@ -142,8 +312,9 @@ function renderProfit(save=true){
   }catch(err){currentEstimate=null;$("profit").textContent="—";$("profit").className="profit";$("margin").textContent="";$("breakdown").replaceChildren();$("profitStatus").textContent=err.message;}
   if(save)persist();
 }
-function selectTab(id){for(const k of ["listing","profit"]){const selected=k===id;$(k+"Tab").setAttribute("aria-selected",String(selected));$(k+"Tab").tabIndex=selected?0:-1;$(k+"Panel").hidden=!selected;}}
-for(const k of ["listing","profit"]){$(k+"Tab").addEventListener("click",()=>selectTab(k));$(k+"Tab").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const other=e.key==="Home"?"listing":e.key==="End"?"profit":k==="listing"?"profit":"listing";selectTab(other);$(other+"Tab").focus();}});}
+const tabs=["listing","profit","quote","catalog","fees","calendar"];
+function selectTab(id){for(const k of tabs){const selected=k===id;$(k+"Tab").setAttribute("aria-selected",String(selected));$(k+"Tab").tabIndex=selected?0:-1;$(k+"Panel").hidden=!selected;}}
+for(const k of tabs){$(k+"Tab").addEventListener("click",()=>selectTab(k));$(k+"Tab").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const i=tabs.indexOf(k),other=e.key==="Home"?tabs[0]:e.key==="End"?tabs.at(-1):tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length];selectTab(other);$(other+"Tab").focus();}});}
 function download(name,text,type="text/plain"){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $("title").addEventListener("input",()=>renderListing());$("tags").addEventListener("input",()=>renderListing());
 for(const k of fields)$(k).addEventListener("input",()=>renderProfit());
@@ -153,8 +324,166 @@ $("example").addEventListener("click",()=>{$("title").value="Personalized New Yo
 $("saveListing").addEventListener("click",()=>download("listingbench-listing.txt",core.exportText($("title").value,$("tags").value)));
 $("resetProfit").addEventListener("click",()=>{for(const k of fields)$(k).value=core.defaults[k];renderProfit();$("profitStatus").textContent="Example values restored.";});
 $("saveProfit").addEventListener("click",()=>{if(!currentEstimate){$("profitStatus").textContent="Correct invalid values before exporting.";return;}download("listingbench-estimate.json",JSON.stringify({currency:"user selected (same currency throughout)",inputs:Object.fromEntries(fields.map(k=>[k,Number($(k).value)])),estimate:currentEstimate,note:"Approximate planning model, not an exact marketplace payout."},null,2),"application/json");});
-$("clearAll").addEventListener("click",()=>{if(!confirm("Clear this device's listing and profit inputs?"))return;$("title").value="";$("tags").value="";for(const k of fields)$(k).value=core.defaults[k];try{localStorage.removeItem(storageKey);}catch{}renderListing(false);renderProfit(false);$("listingStatus").textContent="Saved inputs cleared.";$("profitStatus").textContent="Saved inputs cleared.";});
+$("clearAll").addEventListener("click",()=>{if(!confirm("Clear all saved listing, profit, catalog, fee, quote and calendar inputs on this device?"))return;$("title").value="";$("tags").value="";for(const k of fields)$(k).value=core.defaults[k];try{localStorage.removeItem(storageKey);}catch{}renderListing(false);renderProfit(false);$("listingStatus").textContent="Saved inputs cleared.";$("profitStatus").textContent="Saved inputs cleared.";document.dispatchEvent(new Event("listingbench:clear"));});
 load();renderListing(false);renderProfit(false);
+</script>
+<script id="seller-ui">
+(function(){
+  "use strict";
+  const B=ListingBench, el=id=>document.getElementById(id), key="listingbench-seller-v2";
+  const fmt=n=>Number.isFinite(n)?Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}):"—";
+  const pct=n=>n===null||!Number.isFinite(n)?"—":fmt(n)+"%";
+  const initialYear=()=>{const d=new Date();return d.getFullYear()+(d.getMonth()===11?1:0);};
+  const state={quote:{...B.quoteDefaults,currency:"USD"},fees:{...B.feeDefaults},catalog:{a:"Rush Order",b:"Podrixa",currency:"USD",qty:25,rows:B.catalogNames.map(B.blankRow)},calendar:{year:initialYear(),lead:70,cutoff:10,custom:[]}};
+  // Keep form inputs as strings until the model validates them; unknown prices stay blank.
+  const numField=(container,id,label,value,options={})=>{
+    const wrap=document.createElement("div"),lab=document.createElement("label"),input=document.createElement("input");
+    wrap.className="field";lab.htmlFor=id;lab.textContent=label;input.id=id;input.type="number";input.value=value;
+    input.min=options.min??0;input.step=options.step??".01";if(options.max!==undefined)input.max=options.max;
+    if(options.placeholder)input.placeholder=options.placeholder;wrap.append(lab,input);container.append(wrap);return input;
+  };
+  const mk=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n;};
+  const labelsQ={
+    qty:["Quantity",{min:1,max:100000,step:1}],retail:["Normal selling price / item"],cost:["Production cost / item"],discount:["Discount (%)",{max:100}],buyerFirst:["Buyer shipping · first item"],buyerExtra:["Buyer shipping · additional item"],sellerFirst:["Supplier shipping · first item"],sellerExtra:["Supplier shipping · additional item"],
+    rate:["Combined selling fees (%)",{max:100}],orderFee:["Fixed fee / order"],itemFee:["Fixed fee / item"],other:["Other costs / order"],target:["Target profit margin (%)",{max:100}],extraBase:["Additional fixed fee / order"]
+  };
+  const labelsF={
+    items:["Discounted item total"],shipping:["Buyer-paid shipping"],buyerTax:["Buyer sales tax (processing base only)"],listingCount:["Listing fee charge count",{step:1,max:100000}],
+    transaction:["Transaction fee (%)",{max:100}],processing:["Payment processing (%)",{max:100}],processingFlatTRY:["Payment processing fixed fee (TRY)"],regulatory:["Regulatory operating fee (%)",{max:100}],conversion:["Currency conversion fee (%)",{max:100}],listingUSD:["Listing fee per charge (USD)"],ads:["Optional advertising rate (%)",{max:100}],vat:["Optional VAT on modeled fees (%)",{max:100}]
+  };
+  const labelsC={year:["Year",{min:2000,max:2100,step:1}],lead:["Publish lead (calendar days)",{max:365,step:1}],cutoff:["Last order lead (calendar days)",{max:365,step:1}]};
+  function normalizeCatalog(input){
+    if(!input||!Array.isArray(input.rows)||input.rows.length>100)throw Error("Catalog must contain a rows array of at most 100 products.");
+    const text=(v,limit,fallback="")=>typeof v==="string"?v.trim().slice(0,limit):fallback;
+    const amount=v=>(typeof v==="string"&&v.trim()||typeof v==="number")&&Number.isFinite(Number(v))&&Number(v)>=0?String(Number(v)):"";
+    const qty=Number(input.qty);
+    return {a:text(input.a,60,"Supplier A")||"Supplier A",b:text(input.b,60,"Supplier B")||"Supplier B",currency:text(input.currency,8,"USD")||"USD",qty:Number.isInteger(qty)&&qty>=1&&qty<=100000?qty:25,rows:input.rows.map(row=>({
+      name:text(row?.name,100,"Unnamed product")||"Unnamed product",retail:amount(row?.retail),
+      a:{unit:amount(row?.a?.unit),first:amount(row?.a?.first),extra:amount(row?.a?.extra)},
+      b:{unit:amount(row?.b?.unit),first:amount(row?.b?.first),extra:amount(row?.b?.extra)}
+    }))};
+  }
+  function load(){
+    try{const old=JSON.parse(localStorage.getItem(key)||"null");if(!old)return;
+      for(const group of ["quote","fees","calendar"]){for(const k of Object.keys(state[group])){if(k==="custom")continue;const v=old[group]?.[k];if(typeof v==="string"||typeof v==="number")state[group][k]=v;}}
+      if(Array.isArray(old.calendar?.custom))state.calendar.custom=old.calendar.custom.filter(e=>e&&typeof e.name==="string"&&typeof e.date==="string").slice(0,100).map(e=>({name:e.name.slice(0,100),date:e.date.slice(0,10)}));
+      if(old.catalog)state.catalog=normalizeCatalog(old.catalog);
+      if(!["USD","TRY"].includes(state.fees.currency))state.fees.currency="USD";
+    }catch{}
+  }
+  function persist(){try{localStorage.setItem(key,JSON.stringify(state));}catch{}}
+  function writeFields(group,defs,containers,prefix,render){
+    let index=0;
+    for(const [k,[label,opts]] of Object.entries(defs)){
+      const groupIndex=containers.length===1?0:index<containers[0][1]?0:1;
+      const container=el(containers[groupIndex][0]);
+      const input=numField(container,prefix+k,label,state[group][k],opts||{});
+      input.addEventListener("input",()=>{state[group][k]=input.value;persist();render();});
+      index++;
+    }
+  }
+  function refreshFields(group,defs,prefix){for(const k of Object.keys(defs))el(prefix+k).value=state[group][k];}
+  function metric(container,name,value){const r=mk("div",undefined,"metric");r.append(mk("span",name),mk("strong",value));container.append(r);}
+  function renderMetrics(container,items){container.replaceChildren();items.forEach(([k,v])=>metric(container,k,v));}
+  let currentQuote=null,currentFees=null,currentCalendar=null;
+  function updateQuote(){
+    try{const r=B.wholesale(state.quote);currentQuote=r;
+      el("quoteFloor").textContent=r.floor===null?"Not feasible":(state.quote.currency||"")+" "+fmt(r.floor);
+      const box=el("quoteSummary");box.className="summary"+(r.floor===null||!r.meetsTarget?" warn":"");
+      el("quoteDiscount").textContent=r.maxDiscount===null?"No discount calculated":r.maxDiscount<0?"Retail price below target floor":"Max. discount "+pct(r.maxDiscount);
+      el("quoteSummaryText").textContent=r.meetsTarget?"Your entered quote meets the target.":r.floor===null?"Fee rate plus target margin is too high.":"Your current quote does not meet the target margin.";
+      renderMetrics(el("quoteMetrics"),[["Price after discount / item",fmt(r.unitPrice)],["Buyer-paid shipping",fmt(r.buyerShipping)],["Buyer total",fmt(r.revenue)],["Supplier shipping",fmt(r.sellerShipping)],["Estimated fees",fmt(r.fee)],["Estimated profit",fmt(r.profit)],["Profit / item",fmt(r.perItem)],["Profit margin",pct(r.margin)]]);
+      el("quoteScenarios").replaceChildren();
+      const scenarios=[...new Set([10,25,50,100,Number(state.quote.qty)])].sort((a,b)=>a-b);
+      scenarios.forEach(q=>{const p=B.wholesale({...state.quote,qty:q}),tr=mk("tr");[q,fmt(p.revenue),fmt(p.profit),pct(p.margin),p.floor===null?"Not feasible":fmt(p.floor)].forEach((v,i)=>tr.append(mk("td",String(v),i===2?(p.profit<0?"bad-value":"good"):"")));el("quoteScenarios").append(tr);});
+      el("quoteStatus").textContent="";
+    }catch(err){currentQuote=null;el("quoteFloor").textContent="—";el("quoteSummary").className="summary bad";el("quoteDiscount").textContent="Check your inputs";el("quoteSummaryText").textContent=err.message;el("quoteMetrics").replaceChildren();el("quoteScenarios").replaceChildren();el("quoteStatus").textContent=err.message;}
+  }
+  function updateFees(){
+    try{const r=B.feeEstimate(state.fees);currentFees=r;const m=n=>r.currency+" "+fmt(n);el("feeTotal").textContent=m(r.total);el("feeEffective").textContent=r.effective===null?"No revenue for effective fee rate":pct(r.effective)+" of seller revenue";
+      renderMetrics(el("feeMetrics"),[["Transaction",m(r.transaction)],["Payment processing",m(r.processing)],["Regulatory",m(r.regulatory)],["Currency conversion",m(r.conversion)],["Listing fees",m(r.listing)],["Optional ads",m(r.ads)],["VAT estimate",m(r.vat)],["Seller revenue",m(r.revenue)],["Revenue after fees (before costs)",m(r.net)]]);
+      el("feeStatus").textContent="";
+    }catch(err){currentFees=null;el("feeTotal").textContent="—";el("feeEffective").textContent="";el("feeMetrics").replaceChildren();el("feeStatus").textContent=err.message;}
+  }
+  function catalogInput(type,value,handler,label){const input=mk("input");input.type=type;input.value=value;input.setAttribute("aria-label",label);if(type==="number"){input.min=0;input.step=".01";input.placeholder="—";}else input.maxLength=100;input.addEventListener("input",()=>{handler(input.value);persist();updateCatalogTotals();});return input;}
+  function updateCatalogTotals(){
+    const c=state.catalog;el("catalogHeadA").textContent=(c.a||"Supplier A")+" · unit / first / extra shipping";el("catalogHeadB").textContent=(c.b||"Supplier B")+" · unit / first / extra shipping";
+    let q;try{q=B.number(c.qty,"order quantity",1,100000,true);}catch{q=null;}
+    for(let i=0;i<c.rows.length;i++){
+      const output=el("catalogCompare"+i);if(!output)continue;
+      const quoteA=el("catalogQuoteA"+i),quoteB=el("catalogQuoteB"+i);
+      if(q===null){output.textContent="Enter valid quantity.";quoteA.disabled=true;quoteB.disabled=true;continue;}
+      const r=B.compare(c.rows[i],q),cc=c.currency||"currency";output.replaceChildren();
+      const names=[c.a||"Supplier A",c.b||"Supplier B"];
+      for(const [j,k] of ["a","b"].entries()){const v=r[k];output.append(mk("div",names[j]+": "+(v?cc+" "+fmt(v.total):"incomplete"),r.winner===k?"good":""));}
+      if(r.winner==="tie")output.append(mk("small","Equal landed costs"));
+      else if(r.winner)output.append(mk("small","Savings: "+cc+" "+fmt(r.savings),"good"));
+      const retail=c.rows[i].retail;
+      quoteA.disabled=!r.a||retail===""||!Number.isFinite(Number(retail))||Number(retail)<0;
+      quoteB.disabled=!r.b||retail===""||!Number.isFinite(Number(retail))||Number(retail)<0;
+      quoteA.textContent="Use "+names[0];quoteB.textContent="Use "+names[1];
+    }
+  }
+  function useCatalog(i,k){
+    const c=state.catalog,row=c.rows[i],q=Number(c.qty),r=B.landed(row[k],q);
+    if(!r||row.retail==="")return;
+    Object.assign(state.quote,{currency:c.currency,qty:q,retail:row.retail,cost:row[k].unit,sellerFirst:row[k].first,sellerExtra:row[k].extra===""?0:row[k].extra});
+    persist();el("quoteCurrency").value=state.quote.currency;refreshFields("quote",labelsQ,"q_");updateQuote();selectTab("quote");el("quoteStatus").textContent="Loaded "+row.name+" from "+(c[k]||"supplier")+". Confirm that all quote inputs use "+c.currency+" and review buyer shipping and fees. Currency labels do not convert costs.";
+  }
+  function makeCatalog(){
+    const c=state.catalog;el("supplierA").value=c.a;el("supplierB").value=c.b;el("catalogCurrency").value=c.currency;el("catalogQty").value=c.qty;
+    el("catalogRows").replaceChildren();
+    c.rows.forEach((row,i)=>{
+      const tr=mk("tr"),nameTd=mk("td"),nameWrap=mk("div",undefined,"model-field"),retailTd=mk("td");
+      nameWrap.append(catalogInput("text",row.name,v=>row.name=v,"Product "+(i+1)+" name"));
+      const remove=mk("button","Remove","action model-remove");remove.type="button";remove.addEventListener("click",()=>{if(!confirm("Remove this product from this device's catalog?"))return;c.rows.splice(i,1);persist();makeCatalog();});nameWrap.append(remove);nameTd.append(nameWrap);
+      retailTd.append(catalogInput("number",row.retail,v=>row.retail=v,"Retail price for product "+(i+1)));tr.append(nameTd,retailTd);
+      for(const k of ["a","b"]){const td=mk("td"),wrap=mk("div",undefined,"supplier-fields");for(const [f,label] of [["unit","Unit"],["first","First"],["extra","Extra"]]){const field=mk("div"),l=mk("span",label,"tiny-label");field.append(l,catalogInput("number",row[k][f],v=>row[k][f]=v,"Supplier "+k.toUpperCase()+" "+label+" for product "+(i+1)));wrap.append(field);}td.append(wrap);tr.append(td);}
+      const compare=mk("td",undefined,"comparison");compare.id="catalogCompare"+i;tr.append(compare);
+      const buttons=mk("td");for(const k of ["a","b"]){const button=mk("button","Use supplier","action");button.type="button";button.id="catalogQuote"+k.toUpperCase()+i;button.addEventListener("click",()=>useCatalog(i,k));buttons.append(button);}tr.append(buttons);el("catalogRows").append(tr);
+    });updateCatalogTotals();
+  }
+  function updateCalendar(){
+    try{const s=state.calendar,rows=B.seasonal(s.year,s.lead,s.cutoff,s.custom);currentCalendar=rows;el("calendarRows").replaceChildren();
+      for(const row of rows){const tr=mk("tr");[row.name,row.date,row.publish,row.cutoff||"Promotion only",row.angle].forEach((v,i)=>tr.append(mk("td",v,i===0&&row.angle==="Custom event"?"calendar-custom":"")));el("calendarRows").append(tr);}
+      el("calendarStatus").textContent=Number(s.cutoff)>Number(s.lead)?"Your last-order target is earlier than the publish-by date. Check your lead times.":"";
+    }catch(err){currentCalendar=null;el("calendarRows").replaceChildren();el("calendarStatus").textContent=err.message;}
+  }
+  function exportJSON(file,obj){download(file,JSON.stringify(obj,null,2),"application/json");}
+  load();
+  writeFields("quote",labelsQ,[["quoteFields",8],["quoteFeeFields",6]],"q_",updateQuote);
+  writeFields("fees",labelsF,[["feeOrderFields",4],["feeRateFields",8]],"f_",updateFees);
+  writeFields("calendar",labelsC,[["calendarFields"]],"c_",updateCalendar);
+  el("feeCurrency").value=state.fees.currency;el("feeFx").value=state.fees.fx;
+  el("feeCurrency").addEventListener("change",()=>{state.fees.currency=el("feeCurrency").value;persist();updateFees();});
+  el("feeFx").addEventListener("input",()=>{state.fees.fx=el("feeFx").value;persist();updateFees();});
+  el("quoteCurrency").value=state.quote.currency;el("quoteCurrency").addEventListener("input",()=>{state.quote.currency=el("quoteCurrency").value.trim().slice(0,8);persist();updateQuote();});
+  el("quoteExport").addEventListener("click",()=>{if(!currentQuote){el("quoteStatus").textContent="Enter valid quote inputs before exporting.";return;}exportJSON("listingbench-wholesale-quote.json",{inputs:state.quote,estimate:currentQuote,note:"Planning estimate — enter actual costs and verify the fee assumptions."});});
+  el("quoteReset").addEventListener("click",()=>{state.quote={...B.quoteDefaults,currency:"USD"};el("quoteCurrency").value=state.quote.currency;refreshFields("quote",labelsQ,"q_");persist();updateQuote();});
+  el("feeReset").addEventListener("click",()=>{const currency=state.fees.currency,fx=state.fees.fx;state.fees={...B.feeDefaults,currency,fx};refreshFields("fees",labelsF,"f_");persist();updateFees();});
+  el("feeToQuote").addEventListener("click",()=>{
+    if(!currentFees){el("feeStatus").textContent="Enter valid fee assumptions and an exchange rate first.";return;}
+    if(currentFees.quoteRate>100){el("feeStatus").textContent="Combined percentage fees exceed 100%; review fee rates.";return;}
+    const clean=n=>Number(n.toFixed(8));
+    Object.assign(state.quote,{currency:currentFees.currency,rate:clean(currentFees.quoteRate),orderFee:clean(currentFees.quoteOrderFee),itemFee:clean(currentFees.quoteItemFee),extraBase:clean(currentFees.quoteExtra)});
+    el("quoteCurrency").value=state.quote.currency;
+    refreshFields("quote",labelsQ,"q_");persist();updateQuote();selectTab("quote");el("quoteStatus").textContent="Rates loaded in "+currentFees.currency+". Assumes one listing charge per item; buyer tax fee is fixed at the fee calculator's entered tax value. Confirm all quote costs use the same currency. Existing cost inputs are not converted.";
+  });
+  for(const [id,k] of [["supplierA","a"],["supplierB","b"],["catalogQty","qty"],["catalogCurrency","currency"]])el(id).addEventListener("input",()=>{state.catalog[k]=el(id).value;persist();updateCatalogTotals();});
+  el("catalogAdd").addEventListener("click",()=>{if(state.catalog.rows.length>=100){el("catalogStatus").textContent="Catalog supports up to 100 products.";return;}state.catalog.rows.push(B.blankRow("New product"));persist();makeCatalog();});
+  el("catalogExport").addEventListener("click",()=>exportJSON("listingbench-catalog.json",state.catalog));
+  el("catalogImport").addEventListener("click",()=>el("catalogFile").click());
+  el("catalogFile").addEventListener("change",async()=>{const f=el("catalogFile").files?.[0];if(!f)return;try{if(f.size>1000000)throw Error("File is too large.");const imported=normalizeCatalog(JSON.parse(await f.text()));if(!confirm("Replace this device's current product catalog with the imported file?"))return;state.catalog=imported;persist();makeCatalog();el("catalogStatus").textContent="Catalog imported.";}catch(err){el("catalogStatus").textContent="Import failed: "+err.message;}finally{el("catalogFile").value="";}});
+  el("customEventAdd").addEventListener("click",()=>{const name=el("customEventName").value.trim(),date=el("customEventDate").value;if(!name||!date){el("calendarStatus").textContent="Enter an event name and date.";return;}if(Number(date.slice(0,4))!==Number(state.calendar.year)){el("calendarStatus").textContent="Choose a date in the selected planning year.";return;}if(state.calendar.custom.length>=100){el("calendarStatus").textContent="Custom event limit reached.";return;}state.calendar.custom.push({name,date});el("customEventName").value="";el("customEventDate").value="";persist();updateCalendar();});
+  el("customEventClear").addEventListener("click",()=>{if(!confirm("Remove all custom events saved on this device?"))return;state.calendar.custom=[];persist();updateCalendar();});
+  el("calendarExport").addEventListener("click",()=>{if(!currentCalendar){el("calendarStatus").textContent="Correct your calendar inputs first.";return;}download("listingbench-season-planner.csv",B.calendarCSV(currentCalendar),"text/csv;charset=utf-8");});
+  document.addEventListener("listingbench:clear",()=>{
+    state.quote={...B.quoteDefaults,currency:"USD"};state.fees={...B.feeDefaults};state.catalog={a:"Rush Order",b:"Podrixa",currency:"USD",qty:25,rows:B.catalogNames.map(B.blankRow)};state.calendar={year:initialYear(),lead:70,cutoff:10,custom:[]};
+    try{localStorage.removeItem(key);}catch{}
+    el("quoteCurrency").value=state.quote.currency;refreshFields("quote",labelsQ,"q_");refreshFields("fees",labelsF,"f_");el("feeCurrency").value=state.fees.currency;el("feeFx").value=state.fees.fx;refreshFields("calendar",labelsC,"c_");makeCatalog();updateQuote();updateFees();updateCalendar();
+  });
+  makeCatalog();updateQuote();updateFees();updateCalendar();
+})();
 </script>
 </body>
 </html>
