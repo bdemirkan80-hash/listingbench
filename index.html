@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An independent, privacy-first listing checker and order profit estimator for marketplace sellers.">
+  <title>ListingBench — Seller toolkit</title>
+  <style>
+    :root{color-scheme:light;--paper:#f6f5f1;--card:#fff;--ink:#1a2b27;--muted:#61706a;--line:#dce3dc;--accent:#17694f;--soft:#e9f4ed;--bad:#9b3b32;--badbg:#fff1ec;--warn:#94601e;--warnbg:#fff6e6;--radius:15px;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.5} input,textarea,button{font:inherit} a{color:var(--accent)} button{cursor:pointer} button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #79bda5;outline-offset:3px}
+    header{border-bottom:1px solid var(--line);background:#fff} .head{max-width:1110px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.5px;font-size:22px}.mark{display:grid;place-items:center;background:var(--accent);color:#fff;border-radius:10px;width:37px;height:37px;font-size:19px}.privacy{font-size:12px;color:var(--muted)} main{max-width:1110px;margin:auto;padding:34px 24px 48px}.intro h1{font-size:clamp(30px,5vw,43px);line-height:1.12;margin:0 0 9px;letter-spacing:-1.6px}.intro p{margin:0;color:var(--muted);max-width:700px}.tabs{display:flex;gap:8px;overflow:auto;border-bottom:1px solid var(--line);margin:28px 0 22px}.tab{border:0;background:none;padding:12px 14px;font-weight:650;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}.tab[aria-selected="true"]{color:var(--accent);border-color:var(--accent)}[hidden]{display:none!important}
+    .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:20px;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:0 3px 14px #1a2b2706}.card h2{font-size:19px;line-height:1.3;margin:0 0 17px;letter-spacing:-.35px}.card h3{font-size:14px;margin:20px 0 8px}.field{margin-bottom:18px}.field:last-child{margin-bottom:0}.field-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}label{font-weight:630}small,.hint{color:var(--muted);font-size:12px}.hint{margin:5px 0 0}textarea,input[type=number],input[type=text]{width:100%;border:1px solid #bfcac3;border-radius:8px;background:#fcfdfa;color:var(--ink);padding:11px 12px}textarea{resize:vertical;min-height:96px}#tags{min-height:135px}textarea[aria-invalid="true"],input[aria-invalid="true"]{border-color:var(--bad)}.buttons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button.action{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:600;font-size:13px}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.action:hover{filter:brightness(.96)}.rules{margin:0;padding:0;list-style:none}.rule{display:flex;align-items:flex-start;gap:9px;padding:11px 0;border-bottom:1px solid #ebefeb}.rule:last-child{border-bottom:0}.dot{width:20px;height:20px;flex:0 0 20px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800}.rule.bad .dot{color:var(--bad);background:var(--badbg)}.rule.warn .dot{color:var(--warn);background:var(--warnbg)}.rule strong{font-size:13px;display:block}.rule small{display:block}.chips{display:flex;flex-wrap:wrap;gap:7px;min-height:36px}.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;overflow-wrap:anywhere;padding:5px 9px;border-radius:7px;background:#eef3ed;font-size:12px;color:#335549}.chip.issue{background:var(--badbg);color:var(--bad)}.chip b{font-size:11px;font-weight:500;opacity:.8;white-space:nowrap}.summary{border-radius:11px;background:var(--soft);padding:15px 16px;margin-bottom:12px}.summary.bad{background:var(--badbg)}.summary.warn{background:var(--warnbg)}.summary strong{display:block;font-size:17px;margin-bottom:3px}.summary span{font-size:12px;color:var(--muted)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:16px}.fields .field{margin:0}.fields label{display:block;font-size:13px;margin-bottom:5px}.sectionline{border:0;border-top:1px solid var(--line);margin:22px 0}.profit{font-variant-numeric:tabular-nums;font-size:clamp(32px,5vw,44px);line-height:1.2;font-weight:750;letter-spacing:-1.5px;margin:2px 0;color:var(--accent)}.profit.negative{color:var(--bad)}.metric{display:flex;justify-content:space-between;gap:15px;padding:10px 0;border-bottom:1px solid #edf0ed;font-size:13px;font-variant-numeric:tabular-nums}.metric strong{white-space:nowrap}.note{margin-top:15px;border-left:3px solid #84b7a1;padding-left:10px;font-size:12px;color:var(--muted)}.status{margin:10px 0 0;min-height:1.5em;font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:30px;padding-top:20px;display:flex;gap:12px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;font-size:12px;color:var(--muted)}footer p{margin:0} @media(max-width:760px){.layout{grid-template-columns:1fr}.head{padding:14px 17px}main{padding:25px 16px 35px}.card{padding:18px}.tab{padding:10px}.privacy{font-size:11px}}@media(max-width:375px){.fields{grid-template-columns:1fr}} 
+  </style>
+</head>
+<body>
+<header><div class="head"><div class="brand"><span class="mark" aria-hidden="true">✓</span> ListingBench</div><span class="privacy">Local only · No account required</span></div></header>
+<main>
+  <div class="intro"><h1>Get your listing ready to sell.</h1><p>Check titles and tags, then estimate your order profit before you publish.</p></div>
+  <nav class="tabs" role="tablist" aria-label="Seller tools">
+    <button class="tab" id="listingTab" role="tab" aria-selected="true" aria-controls="listingPanel">Listing checker</button>
+    <button class="tab" id="profitTab" role="tab" aria-selected="false" aria-controls="profitPanel" tabindex="-1">Profit estimator</button>
+  </nav>
+  <section id="listingPanel" role="tabpanel" aria-labelledby="listingTab">
+    <div class="layout">
+      <section class="card">
+        <h2>Listing details</h2>
+        <div class="field"><div class="field-head"><label for="title">Product title</label><small id="titleCount">0 / 140</small></div><textarea id="title" placeholder="Example: Personalized New York City Family Trip Tote Bag 2027"></textarea><p class="hint">Make the product and its key details clear.</p></div>
+        <div class="field"><div class="field-head"><label for="tags">Search tags</label><small id="tagCount">0 / 13</small></div><textarea id="tags" placeholder="NYC family trip, New York tote, NYC vacation bag"></textarea><p class="hint">Separate tags with commas or new lines. Up to 20 characters per tag.</p></div>
+        <div id="chips" class="chips" aria-label="Tag preview"></div>
+        <hr class="sectionline">
+        <div class="buttons"><button id="copyTags" class="action primary">Copy tags</button><button id="cleanTags" class="action">Remove duplicates</button><button id="example" class="action">Load example</button><button id="saveListing" class="action">Export listing</button></div>
+        <p class="status" id="listingStatus" role="status"></p>
+      </section>
+      <aside class="card">
+        <h2>Readiness check</h2>
+        <div class="summary" id="summary" aria-live="polite"><strong id="summaryTitle"></strong><span id="summaryText"></span></div>
+        <ul id="rules" class="rules"></ul>
+        <p class="note">Checks Etsy's published title and tag limits and flags suggestions. It does not predict search ranking, validate trademarks, or estimate keyword demand.</p>
+        <small>Sources: <a href="https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing" target="_blank" rel="noopener noreferrer">Listing guide</a> · <a href="https://help.etsy.com/hc/en-us/articles/360000336307-How-to-Use-Tags-to-Get-Found-in-Search" target="_blank" rel="noopener noreferrer">Tag guide</a></small>
+      </aside>
+    </div>
+  </section>
+  <section id="profitPanel" role="tabpanel" aria-labelledby="profitTab" hidden>
+    <div class="layout">
+      <section class="card">
+        <h2>Order details</h2><p class="hint" style="margin:-10px 0 18px">Use one currency throughout. Initial values are examples, not your actual fee schedule.</p>
+        <div class="fields" id="orderFields">
+          <div class="field"><label for="qty">Quantity</label><input id="qty" type="number" min="1" max="100000" step="1" value="1"></div>
+          <div class="field"><label for="price">Selling price per item</label><input id="price" type="number" min="0" step="0.01" value="12"></div>
+          <div class="field"><label for="cost">Production cost per item</label><input id="cost" type="number" min="0" step="0.01" value="6.50"></div>
+          <div class="field"><label for="discount">Item discount (%)</label><input id="discount" type="number" min="0" max="100" step="0.01" value="0"></div>
+          <div class="field"><label for="shippingCharged">Shipping charged per order</label><input id="shippingCharged" type="number" min="0" step="0.01" value="6"></div>
+          <div class="field"><label for="shippingCost">Shipping cost per order</label><input id="shippingCost" type="number" min="0" step="0.01" value="6"></div>
+        </div>
+        <hr class="sectionline"><h2>Fees and other expenses</h2>
+        <div class="fields">
+          <div class="field"><label for="percentFee">Combined percentage fees (%)</label><input id="percentFee" type="number" min="0" max="100" step="0.01" value="10"></div>
+          <div class="field"><label for="fixedFee">Fixed fees per order</label><input id="fixedFee" type="number" min="0" step="0.01" value="0.20"></div>
+          <div class="field"><label for="perItemFee">Fixed fees per item</label><input id="perItemFee" type="number" min="0" step="0.01" value="0.20"></div>
+          <div class="field"><label for="other">Other costs per order</label><input id="other" type="number" min="0" step="0.01" value="0"></div>
+        </div>
+        <p class="hint">Enter rates from your own seller payment account. Percentage fees here apply to discounted item revenue plus buyer-paid shipping. Put extra taxes, ads or charges in Other costs if needed.</p>
+        <hr class="sectionline"><div class="buttons"><button id="saveProfit" class="action primary">Export estimate</button><button id="resetProfit" class="action">Reset example</button></div>
+        <p class="status" id="profitStatus" role="status"></p>
+      </section>
+      <aside class="card">
+        <h2>Order estimate</h2>
+        <span class="hint">Estimated profit</span><div class="profit" id="profit" aria-live="polite">—</div><p id="margin" class="hint"></p>
+        <hr class="sectionline"><div id="breakdown"></div>
+        <p class="note">Planning estimate only. Actual payouts depend on your country, taxes, fee bases, ads, currency conversion, and other adjustments.</p>
+      </aside>
+    </div>
+  </section>
+  <footer><p>ListingBench is an independent open-source tool. Not affiliated with Etsy.</p><button id="clearAll" class="action">Clear saved inputs</button></footer>
+</main>
+<script id="core">
+(function(root){
+  "use strict";
+  const length = s => [...String(s)].length;
+  const normalize = s => s.trim().replace(/\s+/g," ");
+  const parseTags = text => String(text).split(/[,\n\r]+/).map(normalize).filter(Boolean);
+  const key = s => s.toLowerCase();
+  function uniqueTags(tags){const seen=new Set();return tags.filter(t=>{const k=key(t);if(seen.has(k))return false;seen.add(k);return true;});}
+  function analyze(title, text){
+    title=String(title).trim();const tags=parseTags(text);const seen=new Set();
+    const details=tags.map(tag=>{const k=key(tag),duplicate=seen.has(k);seen.add(k);return {tag,length:length(tag),duplicate,tooLong:length(tag)>20,invalid:/^[\-'’]|[^A-Za-z0-9 ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÑÒÓÔÕÖØŒÙÚÛÜÝÞßàáâãäåæçèéêëìíîïñòóôõöøœùúûüýþÿ'’\-]/u.test(tag)};});
+    const titleLength=length(title),wordCount=title?title.split(/\s+/).length:0;
+    return {titleLength,wordCount,tags,details,missingTitle:!titleLength,titleTooLong:titleLength>140,tooManyTags:tags.length>13,duplicateCount:details.filter(t=>t.duplicate).length,longCount:details.filter(t=>t.tooLong).length,invalidCount:details.filter(t=>t.invalid).length};
+  }
+  const defaults={qty:1,price:12,cost:6.5,discount:0,shippingCharged:6,shippingCost:6,percentFee:10,fixedFee:.2,perItemFee:.2,other:0};
+  function estimate(input){
+    const v={};for(const k of Object.keys(defaults)){if(input[k]===""||input[k]===null||input[k]===undefined||!Number.isFinite(Number(input[k])))throw Error("Enter valid numbers in all fields.");v[k]=Number(input[k]);if(v[k]<0)throw Error("Values cannot be negative.");}
+    if(!Number.isInteger(v.qty)||v.qty<1||v.qty>100000)throw Error("Quantity must be a whole number from 1 to 100,000.");
+    if(v.discount>100||v.percentFee>100)throw Error("Percentages must be between 0 and 100.");
+    const itemRevenue=v.qty*v.price*(1-v.discount/100),revenue=itemRevenue+v.shippingCharged,production=v.qty*v.cost,percentageFees=revenue*v.percentFee/100,fixedFees=v.fixedFee+v.qty*v.perItemFee,totalExpense=production+v.shippingCost+percentageFees+fixedFees+v.other,profit=revenue-totalExpense,margin=revenue===0?null:profit/revenue*100;
+    if(![itemRevenue,revenue,production,percentageFees,fixedFees,totalExpense,profit].every(Number.isFinite))throw Error("Values are too large.");
+    return {itemRevenue,revenue,production,shippingCost:v.shippingCost,percentageFees,fixedFees,other:v.other,totalExpense,profit,margin,profitPerItem:profit/v.qty};
+  }
+  function exportText(title,tags){return "Title:\n"+String(title).trim()+"\n\nTags:\n"+parseTags(tags).join(", ")+"\n";}
+  root.ListingBench={length,parseTags,uniqueTags,analyze,estimate,defaults,exportText};
+})(globalThis);
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), core=ListingBench;
+const storageKey="listingbench-v1";
+const money=n=>Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const fields=Object.keys(core.defaults); let currentEstimate=null;
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify({title:$("title").value,tags:$("tags").value,profit:Object.fromEntries(fields.map(k=>[k,$(k).value]))}));}catch{}}
+function load(){try{const data=JSON.parse(localStorage.getItem(storageKey)||"null");if(!data)return;if(typeof data.title==="string")$("title").value=data.title;if(typeof data.tags==="string")$("tags").value=data.tags;for(const k of fields){if(typeof data.profit?.[k]==="string")$(k).value=data.profit[k];}}catch{}}
+function rule(state,title,detail){const li=document.createElement("li");li.className="rule "+state;const dot=document.createElement("span");dot.className="dot";dot.textContent=state==="bad"?"!":state==="warn"?"·":"✓";dot.setAttribute("aria-hidden","true");const content=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=title;small.textContent=detail;content.append(strong,small);li.append(dot,content);return li;}
+function renderListing(save=true){
+  const a=core.analyze($("title").value,$("tags").value);
+  $("titleCount").textContent=a.titleLength+" / 140";
+  $("tagCount").textContent=a.tags.length+" / 13";
+  $("title").setAttribute("aria-invalid",String(a.titleTooLong));
+  $("tags").setAttribute("aria-invalid",String(a.tooManyTags||a.longCount>0||a.invalidCount>0));
+  const issue=a.titleTooLong||a.tooManyTags||a.longCount>0||a.invalidCount>0;
+  const incomplete=a.missingTitle||a.tags.length<13||a.duplicateCount>0||a.wordCount>=15;
+  $("summary").className="summary "+(issue?"bad":incomplete?"warn":"");
+  $("summaryTitle").textContent=issue?"Needs corrections":incomplete?"Room to improve":"Basic checks complete";
+  $("summaryText").textContent=issue?"Fix highlighted limit or character issues.":incomplete?"Review recommendations before publishing.":"No limit or duplicate issues detected.";
+  $("rules").replaceChildren(
+    rule(a.missingTitle?"warn":a.titleTooLong?"bad":"ok","Title length",a.missingTitle?"Add a product title.":a.titleLength+" of 140 characters."),
+    rule(a.wordCount>=15?"warn":a.missingTitle?"warn":"ok","Title clarity",a.wordCount+" words. Etsy suggests fewer than 15 when practical."),
+    rule(a.tooManyTags?"bad":a.tags.length<13?"warn":"ok","Tag count",a.tags.length+" of 13 tag slots used."),
+    rule(a.longCount?"bad":"ok","Tag length",a.longCount?a.longCount+" tags exceed 20 characters.":"No tag exceeds 20 characters."),
+    rule(a.duplicateCount?"warn":"ok","Duplicate tags",a.duplicateCount?a.duplicateCount+" repeat(s) found (case insensitive).":"No duplicate tags."),
+    rule(a.invalidCount?"bad":"ok","Tag characters",a.invalidCount?a.invalidCount+" tag(s) contain unsupported characters.":"No unsupported tag characters detected.")
+  );
+  $("chips").replaceChildren();for(const t of a.details){const chip=document.createElement("span");chip.className="chip"+(t.duplicate||t.tooLong||t.invalid?" issue":"");chip.append(document.createTextNode(t.tag+" "));const count=document.createElement("b");count.textContent=t.length;chip.append(count);$("chips").append(chip);}
+  if(!a.tags.length){const empty=document.createElement("small");empty.textContent="Your tags will appear here."; $("chips").append(empty);}
+  if(save)persist();
+}
+function renderProfit(save=true){
+  try{const values=Object.fromEntries(fields.map(k=>[k,$(k).value]));const r=core.estimate(values);currentEstimate=r;
+    $("profit").textContent=money(r.profit);$("profit").className="profit"+(r.profit<0?" negative":"");
+    $("margin").textContent=r.margin===null?"Profit margin unavailable for zero revenue":money(r.margin)+"% of revenue · "+money(r.profitPerItem)+" profit per item";
+    const rows=[["Revenue",r.revenue],["Production cost",r.production],["Shipping expense",r.shippingCost],["Percentage fees",r.percentageFees],["Fixed fees",r.fixedFees],["Other expenses",r.other],["Total expenses",r.totalExpense]];
+    $("breakdown").replaceChildren(...rows.map(([name,value])=>{const row=document.createElement("div");row.className="metric";const label=document.createElement("span"),val=document.createElement("strong");label.textContent=name;val.textContent=money(value);row.append(label,val);return row;}));
+    $("profitStatus").textContent="";
+  }catch(err){currentEstimate=null;$("profit").textContent="—";$("profit").className="profit";$("margin").textContent="";$("breakdown").replaceChildren();$("profitStatus").textContent=err.message;}
+  if(save)persist();
+}
+function selectTab(id){for(const k of ["listing","profit"]){const selected=k===id;$(k+"Tab").setAttribute("aria-selected",String(selected));$(k+"Tab").tabIndex=selected?0:-1;$(k+"Panel").hidden=!selected;}}
+for(const k of ["listing","profit"]){$(k+"Tab").addEventListener("click",()=>selectTab(k));$(k+"Tab").addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)){e.preventDefault();const other=e.key==="Home"?"listing":e.key==="End"?"profit":k==="listing"?"profit":"listing";selectTab(other);$(other+"Tab").focus();}});}
+function download(name,text,type="text/plain"){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("title").addEventListener("input",()=>renderListing());$("tags").addEventListener("input",()=>renderListing());
+for(const k of fields)$(k).addEventListener("input",()=>renderProfit());
+$("cleanTags").addEventListener("click",()=>{const tags=core.parseTags($("tags").value);const unique=core.uniqueTags(tags);$("tags").value=unique.join(", ");renderListing();$("listingStatus").textContent=(tags.length-unique.length)+" duplicate tag(s) removed.";});
+$("copyTags").addEventListener("click",async()=>{const text=core.parseTags($("tags").value).join(", ");if(!text){$("listingStatus").textContent="Add tags first.";return;}try{await navigator.clipboard.writeText(text);$("listingStatus").textContent="Tags copied.";}catch{$("tags").focus();$("tags").select();$("listingStatus").textContent="Clipboard unavailable. Tags selected for manual copying.";}});
+$("example").addEventListener("click",()=>{$("title").value="Personalized New York City Family Trip Tote Bag 2027";$("tags").value="NYC family trip, New York tote, NYC vacation bag, NYC family vacation, city trip tote, New York travel, family travel bag, NYC tote bag, travel gift bag, NYC trip gift, 2027 NYC tote, vacation tote bag, New York family trip";renderListing();$("listingStatus").textContent="Sample listing loaded. Keywords are illustrative, not researched demand.";});
+$("saveListing").addEventListener("click",()=>download("listingbench-listing.txt",core.exportText($("title").value,$("tags").value)));
+$("resetProfit").addEventListener("click",()=>{for(const k of fields)$(k).value=core.defaults[k];renderProfit();$("profitStatus").textContent="Example values restored.";});
+$("saveProfit").addEventListener("click",()=>{if(!currentEstimate){$("profitStatus").textContent="Correct invalid values before exporting.";return;}download("listingbench-estimate.json",JSON.stringify({currency:"user selected (same currency throughout)",inputs:Object.fromEntries(fields.map(k=>[k,Number($(k).value)])),estimate:currentEstimate,note:"Approximate planning model, not an exact marketplace payout."},null,2),"application/json");});
+$("clearAll").addEventListener("click",()=>{if(!confirm("Clear this device's listing and profit inputs?"))return;$("title").value="";$("tags").value="";for(const k of fields)$(k).value=core.defaults[k];try{localStorage.removeItem(storageKey);}catch{}renderListing(false);renderProfit(false);$("listingStatus").textContent="Saved inputs cleared.";$("profitStatus").textContent="Saved inputs cleared.";});
+load();renderListing(false);renderProfit(false);
+</script>
+</body>
+</html>
